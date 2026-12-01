@@ -13,8 +13,16 @@ export type ItemStack = {
 
 export type ResolvedStack = ResolvedItem & {
   count?: number;
+  /** 输出概率（百分比 0–100），仅产物槽位使用 */
+  chance?: number;
   /** 主贴图缺失时尝试的方块贴图（由 block 字段推导） */
   fallbackTexture?: string | null;
+};
+
+/** 产物：与输入同样的自定义能力，另加输出概率 */
+export type OutputStack = ItemStack & {
+  /** 输出概率（百分比 0–100），不填表示 100% */
+  chance?: number;
 };
 
 /** 配方附加信息（都不填则不显示） */
@@ -36,6 +44,24 @@ export type ShapedRecipe = RecipeMeta & {
   pattern: string[];
   materials: Record<string, ItemStack>;
   result: ItemStack;
+};
+
+/** 任意行列的有序合成，供 ShapedRecipeViewer 使用 */
+export type AnySizeShapedRecipe = Omit<ShapedRecipe, 'pattern' | 'result'> & {
+  /** 输入网格；字符未出现的位置按空气处理 */
+  pattern?: string[];
+  /** 网格行数，默认取 pattern 的行数 */
+  rows?: number;
+  /** 网格列数，默认取 pattern 最长一行的长度 */
+  columns?: number;
+  /** 单个产物（兼容旧写法） */
+  result?: ItemStack;
+  /** 多产物，优先于 result；每项可单独设置概率 */
+  results?: OutputStack[];
+  /** 产物网格行数；与 resultColumns 一起决定产物按固定网格排布 */
+  resultRows?: number;
+  /** 产物网格列数；只给一个时另一个按产物数量推导 */
+  resultColumns?: number;
 };
 
 // shapeless 工作台配方

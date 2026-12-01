@@ -111,23 +111,56 @@
   pointer-events: none;
 }
 
-/* 任意尺寸有序合成：左侧机器与输出，右侧输入网格 */
-.shapedRecipe {
-  display: grid;
-  grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-  margin: 0.75rem 0;
+/* 产物概率：左下角角标，悬停由槽位 title 显示「输出概率：25%」 */
+.chance {
+  position: absolute;
+  left: 1px;
+  bottom: 1px;
+  z-index: 2;
+  padding: 0 2px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 9px;
+  line-height: 1.25;
+  pointer-events: none;
 }
 
-.shapedInfo {
+/* 多产物：一排槽位，自动换行 */
+.outputList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.outputItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 固定产物网格：只放图标，名称与概率在槽位悬停提示里 */
+.outputGrid {
+  display: grid;
+  gap: 4px;
+}
+
+/* 任意尺寸有序合成：背景框内三行——机器 / 输入→产物→时间电量 / 所需材料 */
+.shapedRecipe {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 0;
+  margin: 0.75rem 0;
   padding: 12px;
   background: var(--ifm-color-emphasis-100);
   border-radius: 6px;
+}
+
+.shapedRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .shapedMachine,
@@ -141,10 +174,7 @@
 .shapedMeta {
   font-size: 14px;
   line-height: 1.6;
-}
-
-.shapedGridArea {
-  min-width: 0;
+  white-space: nowrap;
 }
 
 .gridScroll {
@@ -158,7 +188,7 @@
 }
 
 .materialSummary {
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .materialTitle {
@@ -180,7 +210,7 @@
 }
 
 @media (max-width: 768px) {
-  .shapedRecipe {
-    grid-template-columns: minmax(0, 1fr);
+  .shapedRow {
+    gap: 12px;
   }
 }

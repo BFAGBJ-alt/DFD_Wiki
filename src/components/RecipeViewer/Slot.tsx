@@ -5,6 +5,10 @@ import BlockDisplay from '../BlockDisplay';
 import MinecraftImage from '../MinecraftImage';
 import styles from './styles.module.css';
 
+function formatChance(n: number): string {
+  return `${Number.isInteger(n) ? n : Number(n.toFixed(1))}%`;
+}
+
 export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
   // 0 = 主贴图，1 = 方块贴图回退，2 = 完全无图
   const [stage, setStage] = useState(0);
@@ -16,6 +20,14 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
   if (!item) {
     return <div className={styles.slot} aria-hidden="true" />;
   }
+
+  const chance = typeof item.chance === 'number' ? item.chance : undefined;
+  const chanceLabel = chance !== undefined ? formatChance(chance) : null;
+  // 悬停显示「名称 + 输出概率」，概率标注固定在左下角
+  const title =
+    [item.name, chanceLabel ? `输出概率：${chanceLabel}` : null]
+      .filter(Boolean)
+      .join('\n') || undefined;
 
   const primary = item.texture;
   const fallback = item.fallbackTexture;
@@ -56,6 +68,7 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
       {item.count && item.count > 1 && (
         <span className={styles.count}>{item.count}</span>
       )}
+      {chanceLabel && <span className={styles.chance}>{chanceLabel}</span>}
     </>
   );
 
@@ -65,14 +78,14 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
       <Link
         to={item.link}
         className={`${styles.slot} ${styles.slotLink}`}
-        title={item.name}>
+        title={title}>
         {inner}
       </Link>
     );
   }
 
   return (
-    <div className={styles.slot} title={item.name}>
+    <div className={styles.slot} title={title}>
       {inner}
     </div>
   );

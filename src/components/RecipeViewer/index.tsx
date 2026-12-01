@@ -1,7 +1,13 @@
 import React, {type ReactNode} from 'react';
 import {items, resolveItem} from '@site/src/data/items/index';
 import {machines} from '@site/src/data/machines/index';
-import type {ItemStack, Recipe, ResolvedStack, ShapedRecipe} from './types';
+import type {
+  AnySizeShapedRecipe,
+  ItemStack,
+  OutputStack,
+  Recipe,
+  ResolvedStack,
+} from './types';
 import Slot from './Slot';
 import styles from './styles.module.css';
 
@@ -40,6 +46,7 @@ function resolveStack(s: ItemStack | undefined): ResolvedStack | undefined {
     // 主贴图与回退相同就不必重试
     fallbackTexture: fallback && fallback !== texture ? fallback : null,
     count: s.count,
+    chance: (s as OutputStack).chance,
   };
 }
 
@@ -116,10 +123,6 @@ function formatMeta(value: string | number, unit: string): string {
   return typeof value === 'number' ? `${value}${unit}` : value;
 }
 
-type AnySizeShapedRecipe = Omit<ShapedRecipe, 'pattern'> & {
-  pattern?: string[];
-};
-
 function collectShapedMaterials(
   recipe: AnySizeShapedRecipe,
   pattern: string[],
@@ -148,38 +151,52 @@ export function ShapedRecipeViewer({
 }: {
   recipe: AnySizeShapedRecipe;
 }): ReactNode {
-  const pattern = recipe.pattern?.length ? recipe.pattern : ['   ', '   ', '   '];
-  const rows = pattern.length;
-  const columns = Math.max(1, ...pattern.map((row) => row.length));
+  const rawPattern = recipe.pattern ?? [];
+  const columns =
+    recipe.columns ?? Math.max(1, ...rawPattern.map((row) => row.length));
+  const rows = recipe.rows ?? Math.max(1, rawPattern.length);
+  // 未写到的位置按空气补齐，超出 rows/columns 的部分截断
+  const pattern = Array.from({length: rows}, (_, r) =>
+    (rawPattern[r] ?? '').padEnd(columns, ' ').slice(0, columns),
+  );
   const machine = resolveMachine(recipe.machine);
-  const result = resolveStack(recipe.result);
+  const outputs = (
+    recipe.results?.length ? recipe.results : recipe.result ? [recipe.result] : []
+  )
+    .map(resolveStack)
+    .filter((o): o is ResolvedStack => !!o);
+  // 产物固定网格（可选）：只给一边时另一边按产物数量补足，不会漏掉任何产物
+  const resultGrid = recipe.resultRows != null || recipe.resultColumns != null;
+  let resultColumns = 0;
+  let resultRows = 0;
+  if (resultGrid) {
+    const n = Math.max(1, outputs.length);
+    if (recipe.resultColumns && recipe.resultRows) {
+      resultColumns = recipe.resultColumns;
+      resultRows = Math.max(recipe.resultRows, Math.ceil(n / resultColumns));
+    } else if (recipe.resultColumns) {
+      resultColumns = recipe.resultColumns;
+      resultRows = Math.ceil(n / resultColumns);
+    } else {
+      resultRows = recipe.resultRows!;
+      resultColumns = Math.ceil(n / resultRows);
+    }
+  }
   const showMaterials = rows !== 3 || columns !== 3;
-  const materials = showMaterials ? collectShapedMaterials(recipe, pattern) : [];
+  const materials = showMaterials
+    ? collectShapedMaterials(recipe, pattern)
+    : [];
 
   return (
     <div className={styles.shapedRecipe}>
-      <div className={styles.shapedInfo}>
-        {machine && (
-          <div className={styles.shapedMachine}>
-            <Slot item={machine} />
-            <span>使用：{machine.name}</span>
-          </div>
-        )}
-        <div className={styles.shapedOutput}>
-          <span className={styles.arrow}>→</span>
-          <Slot item={result} />
-          <span>{result?.name}</span>
+      {/* 框内三行：机器 / 输入 → 产物 → 时间电量 / 所需材料 */}
+      {machine && (
+        <div className={styles.shapedMachine}>
+          <Slot item={machine} />
+          <span>使用：{machine.name}</span>
         </div>
-        {(recipe.time != null || recipe.energy != null) && (
-          <div className={styles.shapedMeta}>
-            {recipe.time != null && <div>时间：{formatMeta(recipe.time, 's')}</div>}
-            {recipe.energy != null && (
-              <div>消耗电量：{formatMeta(recipe.energy, 'J')}</div>
-            )}
-          </div>
-        )}
-      </div>
-      <div className={styles.shapedGridArea}>
+      )}
+      <div className={styles.shapedRow}>
         <div className={styles.gridScroll}>
           <div
             className={`${styles.grid3x3} ${styles.dynamicGrid}`}
@@ -197,20 +214,54 @@ export function ShapedRecipeViewer({
             )}
           </div>
         </div>
-        {showMaterials && (
-          <div className={styles.materialSummary}>
-            <div className={styles.materialTitle}>所需材料</div>
-            <div className={styles.materialList}>
-              {materials.map(({key, item, count}) => (
-                <div className={styles.materialItem} key={key}>
-                  <Slot item={item} />
-                  <span>{item.name} × {count}</span>
+        <div className={styles.shapedOutput}>
+          <span className={styles.arrow}>→</span>
+          {outputs.length === 0 ? (
+            <span>无产物</span>
+          ) : resultGrid ? (
+            <div
+              className={styles.outputGrid}
+              style={{
+                gridTemplateColumns: `repeat(${resultColumns}, 40px)`,
+                gridTemplateRows: `repeat(${resultRows}, 40px)`,
+              }}>
+              {Array.from({length: resultColumns * resultRows}, (_, i) => (
+                <Slot key={i} item={outputs[i]} />
+              ))}
+            </div>
+          ) : (
+            <div className={styles.outputList}>
+              {outputs.map((output, i) => (
+                <div className={styles.outputItem} key={`${output.name}-${i}`}>
+                  <Slot item={output} />
+                  <span>{output.name}</span>
                 </div>
               ))}
             </div>
+          )}
+        </div>
+        {(recipe.time != null || recipe.energy != null) && (
+          <div className={styles.shapedMeta}>
+            {recipe.time != null && <div>时间：{formatMeta(recipe.time, 's')}</div>}
+            {recipe.energy != null && (
+              <div>消耗电量：{formatMeta(recipe.energy, 'J')}</div>
+            )}
           </div>
         )}
       </div>
+      {showMaterials && (
+        <div className={styles.materialSummary}>
+          <div className={styles.materialTitle}>所需材料</div>
+          <div className={styles.materialList}>
+            {materials.map(({key, item, count}) => (
+              <div className={styles.materialItem} key={key}>
+                <Slot item={item} />
+                <span>{item.name} × {count}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
