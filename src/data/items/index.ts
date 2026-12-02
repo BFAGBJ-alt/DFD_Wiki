@@ -1,4 +1,5 @@
 import type {ItemDef, ResolvedItem} from './types';
+import {lore as extraLore} from './lore';
 
 export type {ItemDef, ResolvedItem};
 
@@ -42,5 +43,6 @@ export function resolveItem(id: string): ResolvedItem {
     glint: def.glint,
     overlay: def.overlay,
     skull: def.skull,
+    lore: def.lore ?? extraLore[id],
   };
 }

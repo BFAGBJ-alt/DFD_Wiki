@@ -25,6 +25,8 @@ export type ItemDef = {
   overlay?: string;
   /** 自定义头颅贴图 URL（https://textures.minecraft.net/texture/<hash>） */
   skull?: string;
+  /** 物品 lore（支持 {#rrggbb} 颜色标记），见 src/data/items/lore.ts */
+  lore?: string[];
 };
 
 export type ResolvedItem = {
@@ -38,4 +40,5 @@ export type ResolvedItem = {
   glint?: boolean;
   overlay?: string;
   skull?: string;
+  lore?: string[];
 };

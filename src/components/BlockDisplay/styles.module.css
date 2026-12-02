@@ -8,3 +8,18 @@
   border-radius: 3px;
   background: var(--ifm-color-emphasis-300);
 }
+
+/* 承载 canvas 与 lore 卡片（卡片外观见 ItemTooltip） */
+.host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.host:hover [role='tooltip'],
+.host:focus-within [role='tooltip'] {
+  visibility: visible;
+  opacity: 1;
+}

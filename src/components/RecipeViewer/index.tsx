@@ -9,6 +9,7 @@ import type {
   ResolvedStack,
 } from './types';
 import Slot from './Slot';
+import ItemName from '../ItemName';
 import styles from './styles.module.css';
 
 function blockTextureOf(block?: string | string[]): string | null {
@@ -145,7 +146,7 @@ function collectShapedMaterials(
   return Array.from(totals, ([key, value]) => ({key, ...value}));
 }
 
-/** 任意行列的有序合成；非 3×3 时在网格下方列出材料总量。 */
+/** 任意行列的有序合成；网格下方按物品汇总材料总量。 */
 export function ShapedRecipeViewer({
   recipe,
 }: {
@@ -182,10 +183,8 @@ export function ShapedRecipeViewer({
       resultColumns = Math.ceil(n / resultRows);
     }
   }
-  const showMaterials = rows !== 3 || columns !== 3;
-  const materials = showMaterials
-    ? collectShapedMaterials(recipe, pattern)
-    : [];
+  const materials = collectShapedMaterials(recipe, pattern);
+  const showMaterials = materials.length > 0;
 
   return (
     <div className={styles.shapedRecipe}>
@@ -193,7 +192,7 @@ export function ShapedRecipeViewer({
       {machine && (
         <div className={styles.shapedMachine}>
           <Slot item={machine} />
-          <span>使用：{machine.name}</span>
+          <span>使用：<ItemName name={machine.name} /></span>
         </div>
       )}
       <div className={styles.shapedRow}>
@@ -234,7 +233,7 @@ export function ShapedRecipeViewer({
               {outputs.map((output, i) => (
                 <div className={styles.outputItem} key={`${output.name}-${i}`}>
                   <Slot item={output} />
-                  <span>{output.name}</span>
+                  <span><ItemName name={output.name} /></span>
                 </div>
               ))}
             </div>
@@ -256,7 +255,7 @@ export function ShapedRecipeViewer({
             {materials.map(({key, item, count}) => (
               <div className={styles.materialItem} key={key}>
                 <Slot item={item} />
-                <span>{item.name} × {count}</span>
+                <span><ItemName name={item.name} /> × {count}</span>
               </div>
             ))}
           </div>

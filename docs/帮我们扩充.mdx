@@ -407,7 +407,7 @@ import RecipeViewer from '@site/src/components/RecipeViewer';
 ### ShapedRecipeViewer：任意尺寸有序合成
 
 与 `RecipeViewer` 的 `shaped` 相同，但格数不限于 3×3：`pattern` 可以任意行列，省略时按 3×3 空网格处理。
-非 3×3 时会在网格下方按物品 id 汇总每种材料的总量（自动乘以 `count`）。
+网格下方会按物品 id 汇总每种材料的总量（自动乘以 `count`），3×3 配方也同样显示。
 
 ```mdx
 import {ShapedRecipeViewer} from '@site/src/components/RecipeViewer';
@@ -579,6 +579,12 @@ static/img/Minecraft/
 │   ├── player/
 │   ├── villager/
 │   └── ...
+├── gui/
+│   └── sprites/tooltip/        # 物品悬停卡片边框（1.20.2+，可自定义）
+│       ├── background.png
+│       ├── background.png.mcmeta
+│       ├── frame.png
+│       └── frame.png.mcmeta
 └── SlimeFun/                   # 附属材质：由 SlimeAssets.zip / .7z 解压得到
     └── assets/<命名空间>/textures/...
 ```
@@ -587,4 +593,38 @@ static/img/Minecraft/
 > 解压压缩包后根目录即 `SlimeFun/`，最终应得到 `static/img/Minecraft/SlimeFun/assets/...`。
 > 整个 `static/img/Minecraft/` 都被 `.gitignore` 忽略；缺少材质时构建仍可进行，
 > 但页面中的方块与物品图标会缺失。
+
+### 物品悬停卡片材质
+
+站内物品图标、方块图标、配方槽位与术语的悬停卡片，边框使用原版 Minecraft 的
+`tooltip/frame.png` 拼接（九宫格 `border-image`），背景用与原版 `background.png`
+相同的纯色（`#100010`，约 94% 不透明，2px 圆角）。
+
+默认材质放在 `src/components/ItemTooltip/assets/frame.png`（随仓库提交）：
+
+- 从 `static/img/Minecraft/gui/sprites/tooltip/frame.png` 裁剪掉外围透明留白，
+  再按最近邻放大 4 倍保存；
+- 因此默认 **1 个材质像素 = 4 个屏幕像素**，不会出现浏览器缩放导致的模糊或切割错位。
+
+相关 CSS 变量（`src/components/ItemTooltip/styles.module.css` 中）：
+
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `--mc-tooltip-frame` | `url('./assets/frame.png')` | 边框九宫格图 |
+| `--mc-tooltip-slice` | `4` | 边框贴图的切片像素（对应 mcmeta 的 `border`） |
+| `--mc-tooltip-scale` | `1` | 屏幕像素 / 贴图像素；默认材质已是 4×，故为 1 |
+| `--mc-tooltip-bg-color` | `rgba(16, 0, 16, 0.94)` | 卡片背景色（原版 background 的纯色） |
+| `--mc-tooltip-bg-radius` | `4` | 背景圆角（px） |
+
+想换成材质包同款样式，直接用同名 `frame.png` 覆盖 `src/components/ItemTooltip/assets/`
+下的图（保持 4× 尺寸），需要时再覆盖上面的变量。
+
+原版贴图路径（1.20.2 起，客户端 jar 内）是
+`assets/minecraft/textures/gui/sprites/tooltip/background.png` 与 `frame.png`，
+材质包覆盖时放同一路径。仓库里 farmersdelight 的
+`empty_background.png` / `empty_frame.png` 是全透明占位图（用来隐藏卡片），不能当默认样式。
+
+> 注意：`static/img/Minecraft/` 整个目录被 `.gitignore` 忽略，放在那里的贴图不会被 git 追踪；
+> 确需入库时执行 `git add -f static/img/Minecraft/gui/sprites/tooltip/`。
+> 默认卡片材质在 `src/components/ItemTooltip/assets/` 下，不受该规则影响。
 

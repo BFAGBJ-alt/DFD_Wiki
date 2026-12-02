@@ -127,6 +127,12 @@ export const items: Record<string, ItemDef> = {
   'OT_HYD': {name: '寒渊锭', texture: '/img/Minecraft/item/nether_brick.png'},
   'OT_GCD': {name: '光炽锭', texture: '/img/Minecraft/item/gold_ingot.png'},
   'OT_EJD': {name: '厄劫锭', texture: '/img/Minecraft/item/netherite_ingot.png'},
+  'OT_JXMD': {
+    name: '{#8000ff}极{#7104fc}限{#6209fa}马{#530df7}达',
+    texture:
+      '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/technical_components/electric_motor.png',
+    glint: true,
+  },
   'OT_JXJQKJ': {name: '极限机器框架', block: 'netherite_block'},
   'OT_CXHX': {name: '超限核心', block: 'conduit'},
   'OT_KCXKZ': {name: '开采许可证', texture: '/img/Minecraft/item/diamond_pickaxe.png'},

@@ -3,6 +3,9 @@ import Link from '@docusaurus/Link';
 import type {ResolvedStack} from './types';
 import BlockDisplay from '../BlockDisplay';
 import MinecraftImage from '../MinecraftImage';
+import ItemTooltip from '../ItemTooltip';
+import {followTooltip} from '../ItemTooltip/follow';
+import {stripItemColors} from '../ItemName';
 import styles from './styles.module.css';
 
 function formatChance(n: number): string {
@@ -23,11 +26,15 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
 
   const chance = typeof item.chance === 'number' ? item.chance : undefined;
   const chanceLabel = chance !== undefined ? formatChance(chance) : null;
-  // 悬停显示「名称 + 输出概率」，概率标注固定在左下角
-  const title =
-    [item.name, chanceLabel ? `输出概率：${chanceLabel}` : null]
-      .filter(Boolean)
-      .join('\n') || undefined;
+  // 悬停卡片：名称 + lore + 输出概率，与物品图标同一套仿 MC 样式
+  const plainName = stripItemColors(item.name ?? '');
+  const tooltip = (
+    <ItemTooltip
+      name={item.name ?? plainName}
+      lore={item.lore}
+      extra={chanceLabel ? [`输出概率：${chanceLabel}`] : undefined}
+    />
+  );
 
   const primary = item.texture;
   const fallback = item.fallbackTexture;
@@ -42,15 +49,16 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
           facing={item.facing}
           axis={item.axis}
           size={30}
-          name={item.name}
+          name={plainName}
+          tooltip={false}
         />
       ) : item.skull ? (
         // 头颅：等距 3D 渲染皮肤头部
-        <BlockDisplay skull={item.skull} size={30} name={item.name} />
+        <BlockDisplay skull={item.skull} size={30} name={plainName} tooltip={false} />
       ) : src ? (
         <MinecraftImage
           src={src}
-          alt={item.name ?? ''}
+          alt={plainName}
           className={styles.icon}
           onError={() => setStage((s) => s + 1)}
         />
@@ -78,15 +86,21 @@ export default function Slot({item}: {item?: ResolvedStack}): ReactNode {
       <Link
         to={item.link}
         className={`${styles.slot} ${styles.slotLink}`}
-        title={title}>
+        onMouseEnter={followTooltip}
+        onMouseMove={followTooltip}>
         {inner}
+        {tooltip}
       </Link>
     );
   }
 
   return (
-    <div className={styles.slot} title={title}>
+    <div
+      className={styles.slot}
+      onMouseEnter={followTooltip}
+      onMouseMove={followTooltip}>
       {inner}
+      {tooltip}
     </div>
   );
 }

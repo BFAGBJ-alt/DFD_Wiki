@@ -3,6 +3,9 @@ import Link from '@docusaurus/Link';
 import {resolveItem} from '@site/src/data/items/index';
 import BlockDisplay from '../BlockDisplay';
 import MinecraftImage from '../MinecraftImage';
+import {stripItemColors} from '../ItemName';
+import ItemTooltip from '../ItemTooltip';
+import {followTooltip} from '../ItemTooltip/follow';
 import styles from './styles.module.css';
 
 type ItemIconProps = {
@@ -42,12 +45,14 @@ export default function ItemIcon({
   const item = resolveItem(key);
   const [failed, setFailed] = useState(false);
   const target = link ?? item.link;
+  const plainName = stripItemColors(item.name ?? '');
+  const lore = item.lore ?? [];
 
   const content = item.skull ? (
     <BlockDisplay
       skull={item.skull}
       size={Math.round(size * 0.92)}
-      name={item.name}
+      name={plainName}
     />
   ) : item.block ? (
     <BlockDisplay
@@ -55,7 +60,7 @@ export default function ItemIcon({
       facing={item.facing}
       axis={item.axis}
       size={Math.round(size * 0.92)}
-      name={item.name}
+      name={plainName}
     />
   ) : failed || !item.texture ? (
     <span
@@ -65,7 +70,7 @@ export default function ItemIcon({
   ) : (
     <MinecraftImage
       src={item.texture}
-      alt={item.name}
+      alt={plainName}
       width={size}
       height={size}
       className={styles.img}
@@ -77,7 +82,8 @@ export default function ItemIcon({
     <span
       className={`${styles.box} ${className ?? ''}`}
       style={{width: size, height: size}}
-      title={item.name}>
+      onMouseEnter={followTooltip}
+      onMouseMove={followTooltip}>
       {content}
       {item.overlay && !item.block && !item.skull && !failed && (
         <MinecraftImage
@@ -90,6 +96,7 @@ export default function ItemIcon({
       )}
       {item.glint && <span className="mc-glint" />}
       {count != null && count > 1 && <span className={styles.count}>{count}</span>}
+      <ItemTooltip name={item.name ?? ''} lore={lore} />
     </span>
   );
 

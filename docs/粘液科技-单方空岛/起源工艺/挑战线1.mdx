@@ -1,0 +1,44 @@
+---
+sidebar_position: 7
+title: 挑战线 - 阶段一
+contributors:
+  - BFAGBJ
+---
+
+import Term from '@site/src/components/Term';
+import StructureViewer from '@site/src/components/StructureViewer';
+import BlockDisplay from '@site/src/components/BlockDisplay';
+import ItemIcon from '@site/src/components/ItemIcon';
+import Spoiler from '@site/src/components/Spoiler'
+import {ShapedRecipeViewer} from '@site/src/components/RecipeViewer';
+import {仪式之手} from '@site/src/recipes/OriginTech/无尽组装机';
+import {星穹炽烈锻天炉, 混沌编织者, 逆熵物质重组矩阵} from '@site/src/recipes/OriginTech/仪式之手';
+import { 二象织物, 寰宇织物, 本源织物 } from '@site/src/recipes/OriginTech/混沌编织者';
+import { 奇迹之锭, 本源锭, 混沌锭 } from '@site/src/recipes/OriginTech/星穹炽烈锻天炉';
+
+挑战线是起源之后的阶段。在起源中，挑战线毕业是制作一个嬗变台，它的效果是复制物品。
+
+所以这台机器理所当然的被ban了。挑战线可以不游玩，因为从挑战线开始就没有对其他附属的辅助了，所有的机器产出都是起源自己的物品。
+
+挑战线开头的机器是仪式之手，这台机器要用来合成挑战线除了毕业机器以外的大部分机器。
+
+是的，这玩意要64份血液，如果不知道怎么获取，看[阶段：原始](/docs/粘液科技-单方空岛/起源工艺/阶段：原始)
+
+<ShapedRecipeViewer recipe={仪式之手} />
+
+（这台机器其实可以放入堆叠机器，这样你就不用手动摆放了！）
+
+<ShapedRecipeViewer recipe={星穹炽烈锻天炉} />
+<ShapedRecipeViewer recipe={混沌编织者} />
+
+做出这两台机器之后，按照顺序做出以下东西：
+<ShapedRecipeViewer recipe={本源织物} />
+<ShapedRecipeViewer recipe={二象织物} />
+<ShapedRecipeViewer recipe={寰宇织物} />
+<ShapedRecipeViewer recipe={混沌锭} />
+<ShapedRecipeViewer recipe={奇迹之锭} />
+<ShapedRecipeViewer recipe={本源锭} />
+然后就可以制作出一台：
+<ShapedRecipeViewer recipe={逆熵物质重组矩阵} />
+
+这台机器可以只消耗一点点材料，产出大量的起源材料，同时还可以消耗16个起源锭复制一个自己。有了这台机器，就可以简化一堆产线了。

@@ -47,3 +47,10 @@
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
   pointer-events: none;
 }
+
+/* 带 lore 物品的悬停卡片（外观见 ItemTooltip） */
+.box:hover [role='tooltip'],
+.box:focus-within [role='tooltip'] {
+  visibility: visible;
+  opacity: 1;
+}

@@ -15,6 +15,8 @@ import {
   type SkullFace,
 } from '../StructureViewer/modelResolver';
 import {loadAtlasMeta, resolveTex, type Meta} from '@site/src/utils/minecraftAtlas';
+import ItemTooltip from '../ItemTooltip';
+import {followTooltip} from '../ItemTooltip/follow';
 import styles from './styles.module.css';
 
 // 固定等距视角：俯角 26°
@@ -166,6 +168,7 @@ export default function BlockDisplay({
   size = 32,
   name,
   className,
+  tooltip = true,
 }: {
   /** 方块模型 id，多模型叠加用数组或逗号分隔 */
   block?: string | string[];
@@ -183,6 +186,8 @@ export default function BlockDisplay({
   size?: number;
   /** 无障碍名称 / 悬停提示 */
   name?: string;
+  /** 是否渲染内置悬停卡片；嵌在其他已带卡片的组件里时传 false 避免重复 */
+  tooltip?: boolean;
   className?: string;
 }): ReactNode {
   const texBase = useBaseUrl('/img/Minecraft/block');
@@ -210,7 +215,7 @@ export default function BlockDisplay({
 
   // item 引用物品库，block/facing/axis/skull 直接内联；item 优先
   const resolved = useMemo(() => {
-    if (!item) return {block, skull, name, facing, axis};
+    if (!item) return {block, skull, name, facing, axis, lore: undefined};
     const def = resolveItem(item);
     return {
       block: block ?? def.block,
@@ -218,6 +223,7 @@ export default function BlockDisplay({
       axis: axis ?? def.axis,
       skull: skull ?? def.skull,
       name: name ?? def.name,
+      lore: def.lore,
     };
   }, [item, block, skull, name, facing, axis]);
 
@@ -459,14 +465,19 @@ export default function BlockDisplay({
   }
 
   return (
-    <canvas
-      ref={canvasRef}
-      width={Math.round(size * 2)}
-      height={Math.round(renderHeight * 2)}
-      style={{width: size, height: renderHeight, imageRendering: 'auto'}}
-      role="img"
-      aria-label={resolved.name ?? ''}
-      className={`${styles.svg} ${className ?? ''}`}
-    />
+    <span className={styles.host} onMouseEnter={followTooltip} onMouseMove={followTooltip}>
+      <canvas
+        ref={canvasRef}
+        width={Math.round(size * 2)}
+        height={Math.round(renderHeight * 2)}
+        style={{width: size, height: renderHeight, imageRendering: 'auto'}}
+        role="img"
+        aria-label={resolved.name ?? ''}
+        className={`${styles.svg} ${className ?? ''}`}
+      />
+      {tooltip && resolved.lore && resolved.lore.length > 0 && (
+        <ItemTooltip name={resolved.name ?? ''} lore={resolved.lore} />
+      )}
+    </span>
   );
 }

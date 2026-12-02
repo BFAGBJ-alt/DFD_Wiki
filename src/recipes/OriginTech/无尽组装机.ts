@@ -43,3 +43,24 @@ export const 鸿蒙之眼: AnySizeShapedRecipe = {
     time: 300,
     energy: 600000,
 };
+// 仪式之手
+export const 仪式之手: AnySizeShapedRecipe = {
+    type: 'shaped',
+    rows: 4,
+    columns: 3,
+    resultRows:4,
+    resultColumns: 3,
+    pattern: ['ABC', 'D'],
+    materials: {
+      A: {id: 'OT_无尽组装机', count: 16},
+      B: {id: 'OT_DLB_3', count: 16},
+      C: {id: 'OT_起源聚合装置', count: 16},
+      D: {id: 'OT_BLOOD', count: 64}
+    },
+    results: [
+      {id: 'OT_仪式之手'}
+    ],
+    machine: 'OT_无尽组装机',
+    time: 300,
+    energy: 600000,
+};

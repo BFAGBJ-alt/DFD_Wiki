@@ -77,6 +77,13 @@
   border-color: var(--ifm-color-primary);
 }
 
+/* 悬停显示与物品图标一致的仿 MC 卡片（ItemTooltip） */
+.slot:hover [role='tooltip'],
+.slot:focus-within [role='tooltip'] {
+  visibility: visible;
+  opacity: 1;
+}
+
 .icon {
   width: 32px;
   height: 32px;
@@ -111,7 +118,7 @@
   pointer-events: none;
 }
 
-/* 产物概率：左下角角标，悬停由槽位 title 显示「输出概率：25%」 */
+/* 产物概率：左下角角标，悬停槽位时卡片里显示「输出概率：25%」 */
 .chance {
   position: absolute;
   left: 1px;
