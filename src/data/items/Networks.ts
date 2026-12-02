@@ -52,7 +52,7 @@ export const items: Record<string, ItemDef> = {
   'NTW_QUANTUM_STORAGE_5': {name: '网络量子存储 (16M)', block: 'black_terracotta'},
   'NTW_QUANTUM_STORAGE_6': {name: '网络量子存储 (134M)', block: 'purple_terracotta'},
   'NTW_QUANTUM_STORAGE_7': {name: '网络量子存储 (1B)', block: 'magenta_terracotta'},
-  'NTW_QUANTUM_STORAGE_8': {name: '网络量子存储 (∞)', block: 'red_terracotta'},
+  'NTW_QUANTUM_STORAGE_8': {name: '网络量子存储 (2.1B)', block: 'red_terracotta'},
   'NTW_CAPACITOR_1': {name: '网络电容 (1)', block: 'brown_glazed_terracotta'},
   'NTW_CAPACITOR_2': {name: '网络电容 (2)', block: 'green_glazed_terracotta'},
   'NTW_CAPACITOR_3': {name: '网络电容 (3)', block: 'black_glazed_terracotta'},

@@ -122,7 +122,7 @@ export const items: Record<string, ItemDef> = {
   'COBALT_PICKAXE': {name: '钴镐', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/tools/cobalt_pickaxe.png'},
   'COMBUSTION_REACTOR': {name: '燃烧反应机', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/energy/combustion_reactor.png'},
   'COMMON_TALISMAN': {name: '普通护身符', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/talisman1/common_talisman.png'},
-  'COMPOSTER': {name: '搅拌机', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/basic_machines/composter.png'},
+  'COMPOSTER': {name: '快捷搅拌机', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/basic_machines/composter.png'},
   'COMPRESSED_CARBON': {name: '压缩碳', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/resources/valuables/compressed_carbon.png'},
   'COMPRESSOR': {name: '压缩机', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/basic_machines/compressor.png'},
   'COOLER': {name: '小冰柜', texture: '/img/Minecraft/SlimeFun/assets/slimefun/textures/slimefun/items/cooler.png'},

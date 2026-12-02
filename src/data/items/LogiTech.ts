@@ -1,8 +1,8 @@
 import type {ItemDef} from './types';
 
 export const items: Record<string, ItemDef> = {
-  'TOOLS_RECIPES': {name: '工具与锻铸 特殊配方类型说明', block: 'crafting_table'},
-  'MORE2': {name: '宇宙安全说明', texture: '/img/Minecraft/item/writable_book.png'},
+  'TOOLS_RECIPES': {name: '{#ff55ff}工具与锻铸 {#ffaa00}特殊配方类型说明', block: 'crafting_table'},
+  'MORE2': {name: '{#ffaa00}宇宙安全说明', texture: '/img/Minecraft/item/writable_book.png'},
   'logitech_entity_feat': {name: '生物特征', block: 'spawner'},
   'logitech_bug': {name: 'BUG', texture: '/img/Minecraft/item/bone_meal.png'},
   'logitech_matl114': {
@@ -16,8 +16,8 @@ export const items: Record<string, ItemDef> = {
     texture: '/img/Minecraft/item/netherite_ingot.png',
   },
   'logitech_logic': {name: '逻辑', texture: '/img/Minecraft/item/string.png'},
-  'logitech_true_': {name: 'True', texture: '/img/Minecraft/item/music_disc_5.png'},
-  'logitech_false_': {name: 'False', texture: '/img/Minecraft/item/music_disc_5.png'},
+  'logitech_true_': {name: 'True ', texture: '/img/Minecraft/item/music_disc_5.png'},
+  'logitech_false_': {name: 'False ', texture: '/img/Minecraft/item/music_disc_5.png'},
   'logitech_logigate': {name: '逻辑门', block: 'comparator'},
   'logitech_existe': {name: '存在性', texture: '/img/Minecraft/item/slime_ball.png'},
   'logitech_unique': {name: '唯一性', texture: '/img/Minecraft/item/magma_cream.png'},
@@ -107,22 +107,22 @@ export const items: Record<string, ItemDef> = {
   'logitech_witherproof_reds': {name: '防凋零红石', texture: '/img/Minecraft/item/redstone.png'},
   'logitech_bedrock_breaker': {name: '便捷式破基岩装置', block: 'piston'},
   'logitech_laser_gun': {
-    name: '便捷式宏激光发射器',
+    name: '{#ffff55}便捷式宏激光发射器',
     skull: 'https://textures.minecraft.net/texture/18ee67d7a5b675b57d1b7c7ae79280d2c19828e582f07339cfb3ed9b90ff1236',
   },
   'logitech_supersponge': {name: '海曼牌海绵', block: 'sponge'},
   'logitech_supersponge_used': {name: '使用过的海曼牌海绵', block: 'wet_sponge'},
-  'logitech_trace_arrow': {name: '暴雪桃花针', block: 'cherry_sapling'},
+  'logitech_trace_arrow': {name: '%DEFAULT_COLOR%暴雪桃花针', block: 'cherry_sapling'},
   'logitech_dimensional_singularity': {
     name: '维度结晶',
     texture: '/img/Minecraft/item/amethyst_shard.png',
   },
-  'logitech_rtp_rune': {name: '古代符文 [随机传送]', texture: '/img/Minecraft/item/firework_star.png'},
+  'logitech_rtp_rune': {name: '{#aaaaaa}古代符文 {#555555}[%DEFAULT_COLOR%随机传送{#555555}]', texture: '/img/Minecraft/item/firework_star.png'},
   'logitech_space_card': {
     name: '空间磁盘',
     texture: '/img/Minecraft/item/spire_armor_trim_smithing_template.png',
   },
-  'logitech_unbreaking_shield': {name: '防暴盾牌', texture: '/img/Minecraft/item/shield.png'},
+  'logitech_unbreaking_shield': {name: '{#55ffff}防暴盾牌', texture: '/img/Minecraft/item/shield.png'},
   'logitech_fake_ui': {
     name: '槽位伪装板',
     texture: '/img/Minecraft/block/light_gray_stained_glass_pane_top.png',
@@ -136,8 +136,8 @@ export const items: Record<string, ItemDef> = {
   'logitech_swamp_speed': {name: '工坊增幅组件 - 速度', texture: '/img/Minecraft/item/music_disc_13.png'},
   'logitech_swamp_range': {name: '工坊增幅组件 - 范围', texture: '/img/Minecraft/item/music_disc_chirp.png'},
   'logitech_multiblockbuilder': {name: '多方块构建器(管理专用版)', texture: '/img/Minecraft/item/book.png'},
-  'logitech_display_fu_use': {name: '功能单元 安装说明', block: 'smithing_table'},
-  'logitech_display_remove_fu': {name: '功能单元 卸载说明', block: 'grindstone'},
+  'logitech_display_fu_use': {name: '{#ff55ff}功能单元 {#ffaa00}安装说明', block: 'smithing_table'},
+  'logitech_display_remove_fu': {name: '{#ff55ff}功能单元 {#ffaa00}卸载说明', block: 'grindstone'},
   'logitech_fu_base': {
     name: '基础功能单元',
     texture: '/img/Minecraft/item/eye_armor_trim_smithing_template.png',
@@ -352,6 +352,6 @@ export const items: Record<string, ItemDef> = {
   'logitech_final_stackmachine': {name: '终极堆叠 - 配方机器', block: 'blast_furnace'},
   'logitech_final_stackmgenerator': {name: '终极堆叠 - 生成器', block: 'polished_andesite'},
   'logitech_final_stone_mg': {name: '真·无尽圆石工厂', block: 'deepslate_tiles'},
-  'logitech_resolve_failed0': {name: '物品解析失败!', block: 'structure_void'},
+  'logitech_resolve_failed0': {name: '{#ff5555}物品解析失败!', block: 'structure_void'},
   'logitech_调试终端': {name: 'SHELL', texture: '/img/Minecraft/item/book.png'},
 };

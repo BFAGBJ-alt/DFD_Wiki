@@ -60,7 +60,7 @@ export const 本源锭: AnySizeShapedRecipe = {
       E: {id: 'OT_GCD', count: 48},
       F: {id: 'OT_HYD', count: 48},
       G: {id: 'OT_HXHJD', count: 64},
-      H: {id: 'OT_TSD', count: 64},
+      H: {id: 'OT_YSD', count: 64},
       I: {id: 'OT_HG', count: 64},
       J: {id: 'OT_本源织物', count: 1},
       K: {id: 'OT_能量奇点', count: 64},

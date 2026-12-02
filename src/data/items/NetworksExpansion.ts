@@ -429,13 +429,13 @@ export const items: Record<string, ItemDef> = {
     skull: 'https://textures.minecraft.net/texture/e7bc251a6cb0d6d9f05c5711911a6ec24b209dbe64267901a4b03761debcf738',
   },
   'NTW_EXPANSION_DUE_MACHINE_CONFIGURATOR': {
-    name: '限流机配置器',
+    name: '{#ffaa00}限流机配置器',
     texture: '/img/Minecraft/item/blaze_rod.png',
   },
-  'NTW_EXPANSION_ITEM_MOVER': {name: '物品转移棒', texture: '/img/Minecraft/item/debug_stick.png'},
-  'NTW_EXPANSION_BLUEPRINT_DECODER': {name: '网络蓝图解码器', block: 'deepslate_tiles'},
-  'NTW_EXPANSION_DUE_MACHINE': {name: '限流机', block: 'target'},
-  'NTW_EXPANSION_OFFSETTER': {name: '槽位对应机', block: 'grindstone'},
+  'NTW_EXPANSION_ITEM_MOVER': {name: '{#ffaa00}物品转移棒', texture: '/img/Minecraft/item/debug_stick.png'},
+  'NTW_EXPANSION_BLUEPRINT_DECODER': {name: '{#ffaa00}网络蓝图解码器', block: 'deepslate_tiles'},
+  'NTW_EXPANSION_DUE_MACHINE': {name: '{#ffaa00}限流机', block: 'target'},
+  'NTW_EXPANSION_OFFSETTER': {name: '{#55ff55}槽位对应机', block: 'grindstone'},
   'NTW_EXPANSION_BETTER_GRABBER': {name: '更好的网络抓取器', block: 'pink_stained_glass'},
   'NTW_EXPANSION_ANNOUNCE_1': {
     name: 'NTW_EXPANSION_ANNOUNCE_1',
@@ -470,11 +470,11 @@ export const items: Record<string, ItemDef> = {
     texture: '/img/Minecraft/item/book.png',
   },
   'NTW_EXPANSION_ANNOUNCE_9': {
-    name: '<color_random_string>网络拓展版本信息',
+    name: '网络拓展版本信息',
     texture: '/img/Minecraft/item/book.png',
   },
   'NTW_EXPANSION_ANNOUNCE_10': {
-    name: '<color_random_string>网络拓展游玩体验声明',
+    name: '网络拓展游玩体验声明',
     texture: '/img/Minecraft/item/book.png',
   },
   'NTW_EXPANSION_CRAFTING_GRID_NEW_STYLE': {name: '高级网格（带合成）', block: 'crafting_table'},
