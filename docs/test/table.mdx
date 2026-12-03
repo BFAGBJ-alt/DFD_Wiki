@@ -1,0 +1,31 @@
+---
+sidebar_position: 9999
+title: 非标准合成表（测试页）
+sidebar_label: 非标准合成表测试
+draft: true
+---
+
+import {TableRecipeViewer} from '@site/src/components/RecipeViewer';
+import {
+  测试仪式之手,
+  测试仪式之手_机器置顶,
+  测试仪式之手_隐藏材料,
+} from '@site/src/recipes/test/非标准合成表示例';
+
+:::warning[测试页]
+本页面仅用于验证非标准合成表组件，不属于正式 Wiki 内容，后续可能删除或移动。
+:::
+
+## 默认：机器在左侧 + 显示所需材料
+
+台面声明为 6 × 9，输入格、输出格、箭头格都按序号声明；引用后自动裁剪到包含所有已声明格子的最小矩形（4 × 5），未声明的格子不渲染槽位。输入 `pattern` 按从左到右、从上到下的顺序填入输入格，多余的字符舍去；箭头指向中间的输出槽。
+
+<TableRecipeViewer recipe={测试仪式之手} />
+
+## 机器显示在第一行
+
+<TableRecipeViewer recipe={测试仪式之手_机器置顶} />
+
+## 隐藏所需材料
+
+<TableRecipeViewer recipe={测试仪式之手_隐藏材料} />

@@ -2,6 +2,7 @@ import type {AnySizeShapedRecipe} from '@site/src/components/RecipeViewer/types'
 // 起源锭的配方
 export const 乱码碎块: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 1,
     columns: 1,
     pattern: ['A'],

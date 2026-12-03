@@ -10,7 +10,9 @@ import StructureViewer from '@site/src/components/StructureViewer';
 import BlockDisplay from '@site/src/components/BlockDisplay';
 import ItemIcon from '@site/src/components/ItemIcon';
 import Spoiler from '@site/src/components/Spoiler'
-import {ShapedRecipeViewer} from '@site/src/components/RecipeViewer';
+import {ShapedRecipeViewer, TableRecipeViewer} from '@site/src/components/RecipeViewer';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import {仪式之手} from '@site/src/recipes/OriginTech/无尽组装机';
 import {星穹炽烈锻天炉, 混沌编织者, 逆熵物质重组矩阵} from '@site/src/recipes/OriginTech/仪式之手';
 import { 二象织物, 寰宇织物, 本源织物 } from '@site/src/recipes/OriginTech/混沌编织者';
@@ -28,17 +30,33 @@ import { 奇迹之锭, 本源锭, 混沌锭 } from '@site/src/recipes/OriginTech
 
 （这台机器其实可以放入堆叠机器，这样你就不用手动摆放了！）
 
-<ShapedRecipeViewer recipe={星穹炽烈锻天炉} />
-<ShapedRecipeViewer recipe={混沌编织者} />
+<TableRecipeViewer recipe={星穹炽烈锻天炉} />
+<TableRecipeViewer recipe={混沌编织者} />
 
 做出这两台机器之后，按照顺序做出以下东西：
-<ShapedRecipeViewer recipe={本源织物} />
-<ShapedRecipeViewer recipe={二象织物} />
-<ShapedRecipeViewer recipe={寰宇织物} />
-<ShapedRecipeViewer recipe={混沌锭} />
-<ShapedRecipeViewer recipe={奇迹之锭} />
-<ShapedRecipeViewer recipe={本源锭} />
+
+<Tabs>
+  <TabItem value="bxy" label="本源织物">
+    <ShapedRecipeViewer recipe={本源织物} />
+  </TabItem>
+  <TabItem value="exw" label="二象织物">
+    <ShapedRecipeViewer recipe={二象织物} />
+  </TabItem>
+  <TabItem value="xyw" label="寰宇织物">
+    <ShapedRecipeViewer recipe={寰宇织物} />
+  </TabItem>
+  <TabItem value="hed" label="混沌锭">
+    <ShapedRecipeViewer recipe={混沌锭} />
+  </TabItem>
+  <TabItem value="qjzd" label="奇迹之锭">
+    <ShapedRecipeViewer recipe={奇迹之锭} />
+  </TabItem>
+  <TabItem value="byd" label="本源锭">
+    <ShapedRecipeViewer recipe={本源锭} />
+  </TabItem>
+</Tabs>
+
 然后就可以制作出一台：
-<ShapedRecipeViewer recipe={逆熵物质重组矩阵} />
+<TableRecipeViewer recipe={逆熵物质重组矩阵} />
 
 这台机器可以只消耗一点点材料，产出大量的起源材料，同时还可以消耗16个起源锭复制一个自己。有了这台机器，就可以简化一堆产线了。

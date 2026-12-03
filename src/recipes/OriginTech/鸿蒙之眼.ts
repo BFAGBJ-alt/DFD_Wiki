@@ -2,6 +2,7 @@ import type {AnySizeShapedRecipe} from '@site/src/components/RecipeViewer/types'
 // 绚辉万象观星台
 export const 宇宙碎块: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 1,
     columns: 1,
     resultRows:1,

@@ -170,6 +170,22 @@
   flex-wrap: wrap;
 }
 
+/* 机器在第一行：机器单独占一行，配方主体保持原来的横排 */
+.recipeStacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0.75rem 0;
+}
+
+.recipeMain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .shapedMachine,
 .shapedOutput {
   display: flex;
@@ -192,6 +208,33 @@
 
 .dynamicGrid {
   width: max-content;
+}
+
+/* 非标准合成表：裁剪后的网格；未声明格子只占位 */
+.tableGrid {
+  display: grid;
+  gap: 2px;
+  width: max-content;
+}
+
+.tableBlank {
+  width: 40px;
+  height: 40px;
+}
+
+.tableArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.tableArrow svg {
+  width: 40px;
+  height: 40px;
+  transform-origin: 50% 50%;
 }
 
 .materialSummary {

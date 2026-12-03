@@ -1,4 +1,4 @@
-import React, {useEffect, useState, type CSSProperties, type ReactNode} from 'react';
+import React, {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {
   loadAtlasMeta,
@@ -92,6 +92,24 @@ export default function MinecraftImage({
   onError,
 }: MinecraftImageProps): ReactNode {
   const tex = useAtlasTex(src);
+  // 未走 atlas 的贴图（如 SlimeFun 资源包、dev 环境）也能识别竖排动画长图，
+  // 只显示第一帧；正方形贴图不受影响。
+  const [firstFrame, setFirstFrame] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setFirstFrame(false);
+    // SSR/水合时图片可能已加载完成，onLoad 不会再触发，这里主动检查一次。
+    const img = imgRef.current;
+    if (
+      img &&
+      img.complete &&
+      img.naturalHeight > img.naturalWidth &&
+      img.naturalHeight % img.naturalWidth === 0
+    ) {
+      setFirstFrame(true);
+    }
+  }, [tex.src]);
 
   if (tex.status === 'pending') {
     return (
@@ -111,12 +129,26 @@ export default function MinecraftImage({
   if (!tex.region) {
     return (
       <img
+        ref={imgRef}
         src={tex.src}
         alt={alt}
         className={`mc-pixelated ${className ?? ''}`}
         width={width}
         height={height}
-        style={style}
+        style={
+          firstFrame
+            ? {objectFit: 'cover', objectPosition: 'top', ...style}
+            : style
+        }
+        onLoad={(e) => {
+          const img = e.currentTarget;
+          if (
+            img.naturalHeight > img.naturalWidth &&
+            img.naturalHeight % img.naturalWidth === 0
+          ) {
+            setFirstFrame(true);
+          }
+        }}
         onError={onError}
       />
     );

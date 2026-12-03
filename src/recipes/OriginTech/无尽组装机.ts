@@ -2,6 +2,7 @@ import type {AnySizeShapedRecipe} from '@site/src/components/RecipeViewer/types'
 // 绚辉万象观星台
 export const 绚辉万象观星台: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 3,
     resultRows:4,
@@ -23,6 +24,7 @@ export const 绚辉万象观星台: AnySizeShapedRecipe = {
 // 鸿蒙之眼
 export const 鸿蒙之眼: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 3,
     resultRows:4,
@@ -46,6 +48,7 @@ export const 鸿蒙之眼: AnySizeShapedRecipe = {
 // 仪式之手
 export const 仪式之手: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 3,
     resultRows:4,

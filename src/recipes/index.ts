@@ -15,4 +15,8 @@ export type {
   Recipe,
   ShapedRecipe,
   ShapelessRecipe,
+  TableArrowDir,
+  TableLayout,
+  TablePos,
+  TableRecipe,
 } from '@site/src/components/RecipeViewer/types';

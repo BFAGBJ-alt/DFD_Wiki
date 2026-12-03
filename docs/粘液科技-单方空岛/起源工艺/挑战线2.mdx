@@ -1,0 +1,54 @@
+---
+sidebar_position: 8
+title: 挑战线 - 阶段二
+contributors:
+  - BFAGBJ
+---
+
+import Term from '@site/src/components/Term';
+import StructureViewer from '@site/src/components/StructureViewer';
+import BlockDisplay from '@site/src/components/BlockDisplay';
+import ItemIcon from '@site/src/components/ItemIcon';
+import Spoiler from '@site/src/components/Spoiler'
+import {ShapedRecipeViewer, TableRecipeViewer} from '@site/src/components/RecipeViewer';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import {创造主机} from '@site/src/recipes/OriginTech/绚辉万象观星台';
+import { 虚相物质操纵仪, 造物者 } from '@site/src/recipes/OriginTech/仪式之手';
+import { 起源奇点 } from '@site/src/recipes/OriginTech/虚相物质操控仪';
+import { 二律背反, 始, 梦想本源, 终 } from '@site/src/recipes/OriginTech/始源造物者';
+
+距离终刻之门已经很近了，下一步是制作一个创造主机：
+
+<ShapedRecipeViewer recipe={创造主机} />
+
+可以看到，这个物品需要时隙，所以建议将乱码发展后，使用粉羊科技的时间之器来复制时隙。
+
+其中的奇点 - 起源，需要使用虚相物质操控仪来制作，而最下方的材料，需要使用始源·造物者来制作。
+
+<Tabs>
+  <TabItem value="bxy" label="虚相物质操控仪">
+    <TableRecipeViewer recipe={虚相物质操纵仪} />
+  </TabItem>
+  <TabItem value="exw" label="始源·造物者">
+    <TableRecipeViewer recipe={造物者} />
+  </TabItem>
+</Tabs>
+
+然后就可以用其制作材料了：
+
+<Tabs>
+  <TabItem value="bxy" label="奇点 - 起源">
+    <TableRecipeViewer recipe={起源奇点} />
+  </TabItem>
+  <TabItem value="exw" label="始源·造物者">
+    <ShapedRecipeViewer recipe={二律背反} />
+    <ShapedRecipeViewer recipe={始} />
+    <ShapedRecipeViewer recipe={终} />
+    <ShapedRecipeViewer recipe={梦想本源} />
+  </TabItem>
+</Tabs>
+
+造物者产出的材料都比较麻烦，建议直接用乱码的复刻机复刻，然后拿来做创造主机。创造主机后需要用不少，建议多复制一点。
+
+做出第一个创造主机之后，就可以准备开始结束挑战线了。

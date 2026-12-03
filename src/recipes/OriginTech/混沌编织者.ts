@@ -2,6 +2,7 @@ import type {AnySizeShapedRecipe} from '@site/src/components/RecipeViewer/types'
 // 二象织物的配方
 export const 二象织物: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','E'],
@@ -24,6 +25,7 @@ export const 二象织物: AnySizeShapedRecipe = {
 // 寰宇织物的配方
 export const 寰宇织物: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','EF'],
@@ -47,6 +49,7 @@ export const 寰宇织物: AnySizeShapedRecipe = {
 // 本源织物的配方
 export const 本源织物: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','EF'],

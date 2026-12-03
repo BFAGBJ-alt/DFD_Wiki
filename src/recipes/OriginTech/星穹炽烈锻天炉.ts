@@ -2,6 +2,7 @@ import type {AnySizeShapedRecipe} from '@site/src/components/RecipeViewer/types'
 // 混沌锭的配方
 export const 混沌锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','EFGH'],
@@ -27,6 +28,7 @@ export const 混沌锭: AnySizeShapedRecipe = {
 // 奇迹之锭的配方
 export const 奇迹之锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','E'],
@@ -49,6 +51,7 @@ export const 奇迹之锭: AnySizeShapedRecipe = {
 // 本源锭的配方
 export const 本源锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD','EFGH','IJK'],
@@ -77,6 +80,7 @@ export const 本源锭: AnySizeShapedRecipe = {
 // 脉搏锭的配方
 export const 脉搏锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABC'],
@@ -97,6 +101,7 @@ export const 脉搏锭: AnySizeShapedRecipe = {
 // 辉光锭的配方
 export const 辉光锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['AB'],
@@ -116,6 +121,7 @@ export const 辉光锭: AnySizeShapedRecipe = {
 // 三界锭的配方
 export const 三界锭: AnySizeShapedRecipe = {
     type: 'shaped',
+    showMaterials: false,
     rows: 4,
     columns: 4,
     pattern: ['ABCD'],
