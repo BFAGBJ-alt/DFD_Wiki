@@ -46,13 +46,32 @@ function* walkFiles(dir, exts) {
   }
 }
 
+// 展开本文件内声明的路径常量与模板字符串，例如：
+//   const IE2 = '/img/Minecraft/SlimeFun/assets/infinityexpansion2/textures';
+//   texture: `${IE2}/singularities/infinity_singularity_0.png`
+// 不展开的话，模板拼接出来的贴图会被误判为未引用而删掉。
+function expandPathTemplates(content) {
+  const vars = new Map();
+  const reConst =
+    /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*['"`](\/img\/Minecraft\/[^'"`]+)['"`]/g;
+  let mm;
+  while ((mm = reConst.exec(content))) {
+    vars.set(mm[1], mm[2]);
+  }
+  if (vars.size === 0) return content;
+  return content.replace(
+    /\$\{([A-Za-z_$][\w$]*)\}/g,
+    (all, name) => vars.get(name) ?? all,
+  );
+}
+
 function scanSources() {
   let files = 0;
   for (const srcDir of SRC_DIRS) {
     if (!fs.existsSync(srcDir)) continue;
     for (const file of walkFiles(srcDir, new Set(['.ts', '.tsx', '.mdx']))) {
       files++;
-      const content = fs.readFileSync(file, 'utf8');
+      const content = expandPathTemplates(fs.readFileSync(file, 'utf8'));
 
       // (a) 硬编码 /img/Minecraft/<relpath>
       //     SlimeFun/ 也走同一套：产物里 2 万多个附属贴图实际只用到个位数，
